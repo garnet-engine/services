@@ -197,7 +197,7 @@ module Garnet::Services
     end
 
     def value! : T
-      raise @error || ServiceError.new(:pending, "ServiceRequest is not completed") unless @status.completed?
+      raise(@error || ServiceError.new(:pending, "ServiceRequest is not completed")) unless @status.completed?
       @value.as(T)
     end
 
