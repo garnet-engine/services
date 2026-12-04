@@ -27,8 +27,8 @@ module Garnet::Services
     abstract def query_achievements(user : LocalUser? = nil) : ServiceRequest(Array(AchievementState))
 
     abstract def submit_score(native_board : String, score : Int64, context : Bytes? = nil, user : LocalUser? = nil) : ServiceRequest(Bool)
-    abstract def fetch_scores(native_board : String, scope : LeaderboardScope = LeaderboardScope::Global,
-                              range_start : Int32 = 1, range_count : Int32 = 25,
+    abstract def fetch_scores(native_board : String, scope : LeaderboardScope,
+                              range_start : Int32, range_count : Int32,
                               user : LocalUser? = nil) : ServiceRequest(Array(LeaderboardEntry))
 
     abstract def cloud_write(slot : String, data : Bytes, user : LocalUser? = nil) : ServiceRequest(SaveSlotInfo)
@@ -36,11 +36,11 @@ module Garnet::Services
     abstract def cloud_delete(slot : String, user : LocalUser? = nil) : ServiceRequest(Bool)
     abstract def cloud_list(user : LocalUser? = nil) : ServiceRequest(Array(SaveSlotInfo))
 
-    abstract def set_presence(key : String, tokens : Hash(String, String) = {} of String => String, user : LocalUser? = nil) : Nil
+    abstract def set_presence(key : String, tokens : Hash(String, String), user : LocalUser? = nil) : Nil
     abstract def clear_presence(user : LocalUser? = nil) : Nil
 
     abstract def owns_entitlement?(native_id : String, user : LocalUser? = nil) : Bool
-    abstract def request_text_input(options : TextInputOptions = TextInputOptions.new, user : LocalUser? = nil) : ServiceRequest(TextInputResult)
+    abstract def request_text_input(options : TextInputOptions, user : LocalUser? = nil) : ServiceRequest(TextInputResult)
     abstract def filter_text(text : String, user : LocalUser? = nil) : String
 
     def close : Nil
